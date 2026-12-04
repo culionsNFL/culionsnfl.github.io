@@ -1,26 +1,26 @@
 {
- "note": "Week 12 · one to play · Week 13 ahead",
- "lede": "Harrison went 4 for 4 and climbed from fifth to third. Mark took three of four and leads by two again, Jon got two and is already finished for the week, and Anthony's two have him up to 19.",
+ "note": "Week 13 · Thursday done",
+ "lede": "Kansas City won 17-10 in Los Angeles on Thursday and Jon is a point behind Mark — with three games still to come this week against Mark's two in total.",
  "beats": [
   {
+   "owner": "Jon",
+   "tag": "Thursday · Kansas City 17, Los Angeles 10",
+   "text": "Kansas City went into the fourth trailing 10-9 before Mahomes led an 80-yard drive, Kenneth Walker III scored from five out and Kelce caught the two-point conversion. Chris Jones sacked Stafford on fourth-and-two to finish it. The Rams' five-game winning streak is over."
+  },
+  {
    "owner": "Harrison",
-   "tag": "Harrison · 4 for 4",
-   "text": "Houston came from 20-6 down to win in overtime in Baltimore, Minnesota took three interceptions off Michael Penix Jr., New England routed the Chargers 35-10, and Washington forced six turnovers in Arizona while being outgained. He is on 24.5, two behind Jon."
+   "tag": "Harrison · Three straight against Jon",
+   "text": "Every game Jon has left this week is against Harrison: Washington at Tennessee, Buffalo at New England, and Houston at Pittsburgh on Sunday night. New England won the first Buffalo meeting 29-26 in Week 4."
   },
   {
    "owner": "Mark",
-   "tag": "Mark · Three of four",
-   "text": "Chicago on Thanksgiving, San Francisco from 17-3 down with nine sacks of Seattle, and Las Vegas winning at Cleveland as a six-and-a-half-point underdog. Only Baltimore let him down, and they are 4-8."
+   "tag": "Mark · Two games, both still to play",
+   "text": "Baltimore and Las Vegas are on bye, so the lead rests on San Francisco at the Giants and Jacksonville at Chicago. Brock Purdy's ankle is not guaranteed after Mac Jones started last week."
   },
   {
    "owner": "Patrick",
-   "tag": "Patrick · Nothing yet",
-   "text": "Detroit lost on Thanksgiving, Indianapolis lost to a punt return, Cleveland lost at home to the Raiders. Carolina at Tampa Bay tonight — against Bill — is the last chance to avoid a blank week."
-  },
-  {
-   "owner": "Jon",
-   "tag": "Week 13 · Mark has two games",
-   "text": "Baltimore and Las Vegas are both on bye, so Mark plays only San Francisco at the Giants and Jacksonville at Chicago. Jon, Harrison, Bill, Brian and Zach all have four. Anthony owns both sides of Philadelphia at Arizona."
+   "tag": "Monday · Carolina 38, Tampa Bay 20",
+   "text": "Chuba Hubbard ran for 198 and three touchdowns and Carolina put up 494 yards. That was Patrick's only point of Week 12 and left Bill with none. The Panthers are three clear in the NFC South."
   }
  ]
 }
