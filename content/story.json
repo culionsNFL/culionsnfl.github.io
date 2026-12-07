@@ -1,26 +1,26 @@
 {
- "note": "Week 13 · Thursday done",
- "lede": "Kansas City won 17-10 in Los Angeles on Thursday and Jon is a point behind Mark — with three games still to come this week against Mark's two in total.",
+ "note": "Week 13 · one to play · five weeks left",
+ "lede": "Jon is one back of Mark heading into the homestretch. Counting tonight, almost everybody has twenty games left — Brian has twenty-one and Anthony nineteen — so there are twenty points still on the table for each of the top five.",
  "beats": [
   {
    "owner": "Jon",
-   "tag": "Thursday · Kansas City 17, Los Angeles 10",
-   "text": "Kansas City went into the fourth trailing 10-9 before Mahomes led an 80-yard drive, Kenneth Walker III scored from five out and Kelce caught the two-point conversion. Chris Jones sacked Stafford on fourth-and-two to finish it. The Rams' five-game winning streak is over."
-  },
-  {
-   "owner": "Harrison",
-   "tag": "Harrison · Three straight against Jon",
-   "text": "Every game Jon has left this week is against Harrison: Washington at Tennessee, Buffalo at New England, and Houston at Pittsburgh on Sunday night. New England won the first Buffalo meeting 29-26 in Week 4."
+   "tag": "Jon · 3 for 4",
+   "text": "Tennessee beat Washington for its second win of the season, and Chris Boswell's field goal as time expired got Pittsburgh past Houston on Sunday night. The one that got away was Buffalo at New England, where the Patriots have now beaten them twice — the Bills' only two losses all year."
   },
   {
    "owner": "Mark",
-   "tag": "Mark · Two games, both still to play",
-   "text": "Baltimore and Las Vegas are on bye, so the lead rests on San Francisco at the Giants and Jacksonville at Chicago. Brock Purdy's ankle is not guaranteed after Mac Jones started last week."
+   "tag": "Mark · 2 for 2",
+   "text": "Baltimore and Las Vegas were on bye, so he had San Francisco at the Giants and Jacksonville at Chicago, and both won. Purdy returned with 308 yards and four touchdowns; the Bears have now won seven in a row, their longest since 2006."
   },
   {
-   "owner": "Patrick",
-   "tag": "Monday · Carolina 38, Tampa Bay 20",
-   "text": "Chuba Hubbard ran for 198 and three touchdowns and Carolina put up 494 yards. That was Patrick's only point of Week 12 and left Bill with none. The Panthers are three clear in the NFC South."
+   "owner": "Anthony",
+   "tag": "Arizona 39, Philadelphia 38",
+   "text": "Anthony owned both sidelines, so the point was banked either way, but the finish was worth watching. Philadelphia led 38-27 with eleven minutes left before Mack Wilson Sr. intercepted Joe Milton twice and Arizona kicked the winner with 1:12 to go."
+  },
+  {
+   "owner": "Brian",
+   "tag": "Brian · Nothing yet",
+   "text": "Jacksonville lost in the Chicago rain, New Orleans lost to Green Bay, Atlanta lost to Detroit. Seattle hosting Dallas tonight — against Bill — is the last chance to avoid a blank week."
   }
  ]
 }
