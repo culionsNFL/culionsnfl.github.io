@@ -884,6 +884,16 @@
     max-width: 74ch;
   }
 
+  /* Projected finish. Deliberately no bars: the numbers are the point, and
+     a bar per row was confusing the last time this page tried one. */
+  #proj td.pct, #proj th.pct { width: 1%; padding-left: 14px; }
+  /* Owner takes the slack so the numbers sit together on the right. */
+  #proj td:first-child, #proj th:first-child { width: 100%; }
+  #proj td.num, #proj th.num { width: 1%; }
+  #proj td.lead { color: var(--ink); font-weight: 600; }
+  #proj td.none { color: var(--muted); }
+  #proj td.projpts { border-right: 1px solid var(--line); padding-right: 16px; }
+  #proj th.projpts { border-right: 1px solid var(--line); padding-right: 16px; }
   .note {
     margin-top: 12px;
     padding: 12px 14px;
@@ -973,6 +983,17 @@
     <div class="whoami" id="whoami"></div>
     <div class="cols"><span>#</span><span>Owner &amp; roster</span><span>Points</span></div>
     <div id="standings"></div>
+  </section>
+
+  <section id="proj-sec" hidden>
+    <div class="sec-head">
+      <h2>Projected finish</h2>
+      <span class="sec-note" id="proj-note"></span>
+    </div>
+    <div class="card">
+      <div class="tbl-scroll" id="proj"></div>
+      <p class="note" id="proj-method"></p>
+    </div>
   </section>
 
   <section id="upnext-sec" hidden>
@@ -1447,6 +1468,64 @@
 
   renderPicker();
   renderStandings();
+
+  /* ---------------- projected finish ---------------- */
+  // Built server-side: posted spreads where the books have priced a game,
+  // season-strength Elo for the weeks they have not, then the rest of the
+  // season simulated. Rendered only when the build produced one, so an
+  // early-season or failed projection just leaves the section out.
+  (function () {
+    var P = D.projection;
+    if (!P || !P.owners) return;
+    document.getElementById("proj-sec").hidden = false;
+
+    function pct(v) {
+      if (v == null) return "—";
+      if (v >= 99.5) return ">99";
+      if (v < 0.05) return "—";
+      if (v < 1) return "<1";
+      return String(Math.round(v));
+    }
+
+    var rows = table.map(function (r) {
+      var v = P.owners[r.owner] || {};
+      return { owner: r.owner, now: r.p, proj: v.proj, p1: v.p1, p2: v.p2, p3: v.p3 };
+    }).sort(function (a, b) {
+      return (b.p1 - a.p1) || (b.p2 - a.p2) || (b.p3 - a.p3) || (b.proj - a.proj);
+    });
+
+    var t = el("table");
+    var thead = el("thead"), hr = el("tr");
+    hr.appendChild(el("th", null, "Owner"));
+    hr.appendChild(el("th", "num", "Now"));
+    hr.appendChild(el("th", "projpts", "Proj"));
+    ["1st", "2nd", "3rd"].forEach(function (h) {
+      hr.appendChild(el("th", "pct", h));
+    });
+    thead.appendChild(hr); t.appendChild(thead);
+
+    var tb = el("tbody");
+    rows.forEach(function (r) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, r.owner));
+      tr.appendChild(el("td", "num", pts(r.now)));
+      tr.appendChild(el("td", "projpts", r.proj == null ? "—" : r.proj.toFixed(1)));
+      [r.p1, r.p2, r.p3].forEach(function (v) {
+        var s = pct(v);
+        tr.appendChild(el("td", "pct " + (s === "—" ? "none" : v >= 40 ? "lead" : ""), s));
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    document.getElementById("proj").appendChild(t);
+
+    document.getElementById("proj-note").textContent =
+      "Chance of finishing first, second or third";
+    document.getElementById("proj-method").textContent =
+      P.games + " games left. " + P.priced + " of them are priced from the posted spreads; " +
+      "the rest are modeled on how each team has actually played this season. " +
+      P.sims.toLocaleString() + " simulations, rerun every time the page rebuilds.";
+  })();
 
   /* ---------------- cumulative chart ---------------- */
   // The chart plots through the week in progress as well, because a half-week
