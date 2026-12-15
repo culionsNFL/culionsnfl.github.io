@@ -111,6 +111,18 @@ def main():
     payload["refreshNote"] = ("Scores and standings rebuild automatically every morning; "
                               "storylines are written by hand")
 
+    # Projected finish. Posted spreads where the books have priced a game,
+    # season-strength Elo everywhere else. Never fail the build over it: a
+    # page without the projection is better than no page.
+    try:
+        import project
+        season_rows = [r for r in rows if str(r.get("season")) == str(SEASON)]
+        proj = project.project(season_rows, payload, project.read_lines())
+        if proj:
+            payload["projection"] = proj
+    except Exception as exc:                      # noqa: BLE001
+        print("projection skipped: %s" % exc)
+
     with io.open(os.path.join(ROOT, "template.html"), encoding="utf-8") as fh:
         tpl = fh.read()
 
