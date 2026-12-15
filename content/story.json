@@ -1,26 +1,26 @@
 {
- "note": "Week 13 final · Week 14 ahead",
- "lede": "Brian beat Bill 36-10 on Monday night to avoid a blank week, and the top of the table is unchanged: Jon is one back of Mark with five weeks to go. Harrison cannot move at all this week — all four of his teams play each other.",
+ "note": "Week 14 final · Week 15 ahead",
+ "lede": "Patrick went 4 for 4 for the second time this season and is now one point behind Jon, who went 1 for 4 and stayed two behind Mark. Week 15 draws Mark against Jon twice in three days.",
  "beats": [
   {
-   "owner": "Harrison",
-   "tag": "Harrison · Locked on two",
-   "text": "Minnesota at New England on Thursday and Houston at Washington on Sunday. Those are his only two games and he owns both sidelines in each, so he banks exactly two points — no more, no less, whatever happens."
+   "owner": "Patrick",
+   "tag": "Patrick · 4 for 4",
+   "text": "Carolina tied its franchise scoring record with 52 on New Orleans, Cleveland beat Atlanta behind a 30-of-33 day from Shedeur Sanders, Detroit held off Tennessee, and Indianapolis shut out Philadelphia 27-0. He is on 29 and has moved from sixth to third in two weeks."
+  },
+  {
+   "owner": "Mark",
+   "tag": "Saturday and Sunday · Mark against Jon",
+   "text": "Chicago at Buffalo on Saturday night is 11-2 against 11-2 and the best game on the board anywhere. Then Baltimore at Pittsburgh on Sunday, where the Ravens have lost eight straight and have blown six leads of nine or more — tying the 1998 Colts for the most in a season."
   },
   {
    "owner": "Jon",
-   "tag": "Jon · Four live games",
-   "text": "Kansas City at Cincinnati, Tennessee at Detroit, Buffalo at Green Bay on Sunday night, and Pittsburgh at Jacksonville on Monday. Mark also has four: Tampa Bay at Baltimore, Chicago at Miami, the Chargers at Las Vegas, and the Rams at San Francisco."
+   "tag": "Monday · Jacksonville 27, Pittsburgh 9",
+   "text": "Mason Rudolph's first defeat since taking the job, and a bad one: no touchdowns, three sacks, and a Travis Hunter interception that set up the score which finished it. Trevor Lawrence went into concussion protocol afterwards and is doubtful this week."
   },
   {
-   "owner": "Anthony",
-   "tag": "Anthony · Three games, one banked",
-   "text": "Arizona is on bye and Denver plays the Jets, so one of his three is his own teams against each other. The other is Indianapolis at Philadelphia, against Patrick."
-  },
-  {
-   "owner": "Brian",
-   "tag": "Monday · Seattle 36, Dallas 10",
-   "text": "Seattle scored on seven of eight drives and led 30-10 at the half, running for a season-high 208. It took Brian level with Anthony on 21 and left Bill on 24.5."
+   "owner": "Harrison",
+   "tag": "Sunday night · Detroit at Minnesota",
+   "text": "Patrick against Harrison, two 10-3 teams, both a game behind Chicago. Detroit won the first meeting 19-15 and holds the tiebreaker, but is without both starting tackles. Harrison also has New England at Kansas City on Monday, against Jon."
   }
  ]
 }
