@@ -1,0 +1,19 @@
+{
+ "_comment": "Posted spreads for the current week, from the books. Positive = home team favored by that many. Update weekly; games not listed fall back to the season-strength model.",
+ "15:SF@LAC": -12.5,
+ "15:SEA@PHI": -10.0,
+ "15:CHI@BUF": 2.5,
+ "15:CIN@CAR": -3.5,
+ "15:MIA@GB": 13.5,
+ "15:JAX@HOU": -3.0,
+ "15:CLE@NYG": 2.5,
+ "15:BAL@PIT": 3.0,
+ "15:NO@TB": 6.5,
+ "15:IND@TEN": 0.0,
+ "15:ATL@WAS": 6.0,
+ "15:NYJ@ARI": -3.5,
+ "15:DAL@LA": 3.5,
+ "15:DEN@LV": -6.0,
+ "15:DET@MIN": 3.5,
+ "15:NE@KC": 10.5
+}
