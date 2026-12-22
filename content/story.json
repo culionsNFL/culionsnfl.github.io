@@ -1,26 +1,46 @@
 {
- "note": "Week 14 final · Week 15 ahead",
- "lede": "Patrick went 4 for 4 for the second time this season and is now one point behind Jon, who went 1 for 4 and stayed two behind Mark. Week 15 draws Mark against Jon twice in three days.",
+ "note": "Week 15 final · Christmas week ahead",
+ "lede": "New England beat Kansas City with eight seconds left and Jon stays a point behind. Mark and Jon draw each other twice again this week, including San Francisco at Kansas City.",
  "beats": [
   {
-   "owner": "Patrick",
-   "tag": "Patrick · 4 for 4",
-   "text": "Carolina tied its franchise scoring record with 52 on New Orleans, Cleveland beat Atlanta behind a 30-of-33 day from Shedeur Sanders, Detroit held off Tennessee, and Indianapolis shut out Philadelphia 27-0. He is on 29 and has moved from sixth to third in two weeks."
-  },
-  {
    "owner": "Mark",
-   "tag": "Saturday and Sunday · Mark against Jon",
-   "text": "Chicago at Buffalo on Saturday night is 11-2 against 11-2 and the best game on the board anywhere. Then Baltimore at Pittsburgh on Sunday, where the Ravens have lost eight straight and have blown six leads of nine or more — tying the 1998 Colts for the most in a season."
+   "tag": "Mark · One clear",
+   "text": "San Francisco is 13-1 and can clinch the NFC's top seed on Sunday. Baltimore drew, Las Vegas lost, Chicago lost. Three of his four are now playing for nothing, and the lead is down to a single point."
   },
   {
    "owner": "Jon",
-   "tag": "Monday · Jacksonville 27, Pittsburgh 9",
-   "text": "Mason Rudolph's first defeat since taking the job, and a bad one: no touchdowns, three sacks, and a Travis Hunter interception that set up the score which finished it. Trevor Lawrence went into concussion protocol afterwards and is doubtful this week."
+   "tag": "Jon · Still climbing",
+   "text": "Took 2.5 of 4 and gained a point even while losing the Monday night game. Buffalo is 12-2 and plays Denver on Christmas for the AFC's top seed. Two cracks at Mark this week — Tennessee at Las Vegas, then San Francisco at Kansas City."
+  },
+  {
+   "owner": "Patrick",
+   "tag": "Patrick · Won't go away",
+   "text": "Thirty-one points and third, two and a half back. Carolina has clinched the NFC South and put 45 on Cincinnati; Detroit is 11-3 and level in the North. He has four live games and nothing banked."
   },
   {
    "owner": "Harrison",
-   "tag": "Sunday night · Detroit at Minnesota",
-   "text": "Patrick against Harrison, two 10-3 teams, both a game behind Chicago. Detroit won the first meeting 19-15 and holds the tiebreaker, but is without both starting tackles. Harrison also has New England at Kansas City on Monday, against Jon."
+   "tag": "Harrison · Running out of road",
+   "text": "New England's win over Kansas City was worth a point and the schedule is about to take one back: Washington at Minnesota is his own teams again, so he is capped at three from four. Four back with two weeks left."
+  },
+  {
+   "owner": "Brian",
+   "tag": "Brian · Four for four",
+   "text": "Jacksonville, Seattle, New Orleans and Atlanta all won — his first sweep of the season, and it moved him from eighth to sixth in an afternoon. Jacksonville has clinched the AFC South."
+  },
+  {
+   "owner": "Bill",
+   "tag": "Bill · The quiet fifth",
+   "text": "Cincinnati is 9-5 and the Giants can clinch a playoff place on Monday night. Dallas and Tampa Bay are both eliminated, which is half his roster playing out the string. Still, 27.5 and holding."
+  },
+  {
+   "owner": "Anthony",
+   "tag": "Anthony · Denver on Christmas",
+   "text": "The Broncos are 11-3, have won eighteen straight one-score games, and host Buffalo on Christmas Day with the conference's top seed on it. It is the biggest game anyone in this league owns. The other three are 4-10, 4-10 and 5-9."
+  },
+  {
+   "owner": "Zach",
+   "tag": "Zach · The battle for first",
+   "text": "His Chargers play his Dolphins on Sunday, 2-12 against 1-13, for the first overall pick — a game he cannot lose and cannot win. A Miami defeat puts the Dolphins near 96% to hold the top selection. That is the headline act of his season."
   }
  ]
 }
