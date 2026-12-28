@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>%F0%9F%8F%88</text></svg>">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="description" content="Week 16, 6 of 16 played — Mark leads on 34.5. Mark 34.5, Jon 33.5, Harrison 31.5, Patrick 31, Bill 28.5, Brian 28, Anthony 24, Zach 19.">
+<meta name="description" content="Week 16, 15 of 16 played — Mark leads on 36.5. Mark 36.5, Jon 34.5, Patrick 32, Harrison 31.5, Brian 30, Bill 29.5, Anthony 25, Zach 20.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CU Lions NFL Wins League">
 <meta property="og:title" content="CU Lions NFL Wins League">
-<meta property="og:description" content="Week 16, 6 of 16 played — Mark leads on 34.5. Mark 34.5, Jon 33.5, Harrison 31.5, Patrick 31, Bill 28.5, Brian 28, Anthony 24, Zach 19.">
+<meta property="og:description" content="Week 16, 15 of 16 played — Mark leads on 36.5. Mark 36.5, Jon 34.5, Patrick 32, Harrison 31.5, Brian 30, Bill 29.5, Anthony 25, Zach 20.">
 <meta property="og:url" content="https://culionsnfl.github.io/">
 <meta property="og:image" content="https://culionsnfl.github.io/preview.png">
 <meta property="og:image:width" content="1200">
@@ -18,9 +18,9 @@
 <meta property="og:image:alt" content="CU Lions NFL Wins League">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CU Lions NFL Wins League">
-<meta name="twitter:description" content="Week 16, 6 of 16 played — Mark leads on 34.5. Mark 34.5, Jon 33.5, Harrison 31.5, Patrick 31, Bill 28.5, Brian 28, Anthony 24, Zach 19.">
+<meta name="twitter:description" content="Week 16, 15 of 16 played — Mark leads on 36.5. Mark 36.5, Jon 34.5, Patrick 32, Harrison 31.5, Brian 30, Bill 29.5, Anthony 25, Zach 20.">
 <meta name="twitter:image" content="https://culionsnfl.github.io/preview.png">
-<!-- built 2026-12-27T17:23:28Z -->
+<!-- built 2026-12-28T11:26:40Z -->
 </head>
 <body>
 <title>CU Lions NFL Wins League</title>
@@ -124,7 +124,61 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; position: relative; z-index: 1; }
+
+  /* ---------- holiday dressing ----------
+     All of it hangs off story.json's "fx" key, so the season comes off the
+     page by deleting one line rather than by editing the template. */
+  #snowfx {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) { #snowfx { display: none; } }
+  /* The sleigh crosses once every three quarters of a minute and is parked
+     off the right edge the rest of the time, so it is an event rather than a
+     thing permanently flapping in the corner of the eye. */
+  #sleigh {
+    position: fixed;
+    top: 4vh;
+    left: 0;
+    width: 230px;
+    /* Over the page, not behind it: fixed at z-index 0 it spent the whole
+       crossing hidden under the masthead. Faint enough to pass across text
+       without getting in the way of reading it. */
+    z-index: 3;
+    pointer-events: none;
+    color: rgba(12, 35, 64, 0.20);
+    animation: sleighfly 46s linear infinite;
+  }
+  #sleigh svg { display: block; width: 100%; height: auto; }
+  @keyframes sleighfly {
+    0%   { transform: translate(-32vw, 26px) }
+    48%  { transform: translate(128vw, -14px) }
+    100% { transform: translate(128vw, -14px) }
+  }
+  @media (prefers-reduced-motion: reduce) { #sleigh { display: none; } }
+  @media (max-width: 620px) { #sleigh { width: 150px; } }
+  /* A candy stripe along the foot of the masthead. Thin enough to read as
+     trim rather than as decoration that has taken the page over. */
+  .banner.holiday::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+      115deg,
+      #C8102E 0 14px,
+      #F7FAFC 14px 28px,
+      #0B8A3E 28px 42px,
+      #F7FAFC 42px 56px);
+    opacity: .92;
+  }
+  .banner.holiday .eyebrow::after {
+    content: " · 🎄";
+    letter-spacing: 0;
+  }
 
   /* ---------- banner ---------- */
   .banner {
@@ -1195,13 +1249,13 @@
   "9:TB@CHI": "Mark's Bears won it on a walk-off field goal on Sunday night and are 7-2. Caleb Williams threw a career-high four interceptions and won anyway: the Chicago defense took two off Baker Mayfield, one of them returned 67 yards for a score. Bill's Buccaneers are 3-6."
  },
  "checks": {
-  "losses": 228,
+  "losses": 237,
   "teams": 32,
   "ties": 4,
-  "wins": 228
+  "wins": 237
  },
  "completeWeeks": 15,
- "curPlayed": 6,
+ "curPlayed": 15,
  "curTotal": 16,
  "currentWeek": 16,
  "games": [
@@ -1536,12 +1590,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 26,
    "away": "TB",
    "div": true,
-   "done": false,
+   "done": true,
    "home": "ATL",
-   "hs": null,
+   "hs": 9,
    "kick": "2026-12-27 13:00",
    "qbAway": "Baker Mayfield",
    "qbHome": "Daniel Jones",
@@ -1551,12 +1605,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 20,
    "away": "CLE",
    "div": true,
-   "done": false,
+   "done": true,
    "home": "BAL",
-   "hs": null,
+   "hs": 23,
    "kick": "2026-12-27 13:00",
    "qbAway": "Shedeur Sanders",
    "qbHome": "Jacoby Brissett",
@@ -1566,12 +1620,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 22,
    "away": "LAC",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "MIA",
-   "hs": null,
+   "hs": 20,
    "kick": "2026-12-27 13:00",
    "qbAway": "Justin Herbert",
    "qbHome": "Kyle McCord",
@@ -1581,12 +1635,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 16,
    "away": "ARI",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "NO",
-   "hs": null,
+   "hs": 41,
    "kick": "2026-12-27 13:00",
    "qbAway": "Kedon Slovis",
    "qbHome": "Spencer Rattler",
@@ -1596,12 +1650,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 0,
    "away": "NE",
    "div": true,
-   "done": false,
+   "done": true,
    "home": "NYJ",
-   "hs": null,
+   "hs": 34,
    "kick": "2026-12-27 13:00",
    "qbAway": "Tommy DeVito",
    "qbHome": "Geno Smith",
@@ -1611,12 +1665,12 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 16,
    "away": "CAR",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "PIT",
-   "hs": null,
+   "hs": 6,
    "kick": "2026-12-27 13:00",
    "qbAway": "Bryce Young",
    "qbHome": "Will Howard",
@@ -1626,48 +1680,48 @@
    "wk": 16
   },
   {
-   "as": null,
+   "as": 10,
    "away": "TEN",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "LV",
-   "hs": null,
+   "hs": 16,
    "kick": "2026-12-27 16:05",
    "qbAway": "Cam Ward",
    "qbHome": "Fernando Mendoza",
-   "spread": 3.0,
+   "spread": 2.5,
    "stadium": "Allegiant Stadium",
-   "total": 51.5,
+   "total": 52.5,
    "wk": 16
   },
   {
-   "as": null,
+   "as": 9,
    "away": "SF",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "KC",
-   "hs": null,
+   "hs": 20,
    "kick": "2026-12-27 16:25",
    "qbAway": "Brock Purdy",
    "qbHome": "Patrick Mahomes",
-   "spread": -2.5,
+   "spread": -1.5,
    "stadium": "GEHA Field at Arrowhead Stadium",
    "total": 47.5,
    "wk": 16
   },
   {
-   "as": null,
+   "as": 30,
    "away": "JAX",
    "div": false,
-   "done": false,
+   "done": true,
    "home": "DAL",
-   "hs": null,
+   "hs": 24,
    "kick": "2026-12-27 20:20",
    "qbAway": "Trevor Lawrence",
    "qbHome": "Dak Prescott",
    "spread": -3.0,
    "stadium": "AT&T Stadium",
-   "total": 55.5,
+   "total": 57.5,
    "wk": 16
   },
   {
@@ -1680,7 +1734,7 @@
    "kick": "2026-12-28 20:15",
    "qbAway": "J.J. McCarthy",
    "qbHome": "Jared Goff",
-   "spread": 6.0,
+   "spread": 6.5,
    "stadium": "Ford Field",
    "total": 50.5,
    "wk": 16
@@ -1688,68 +1742,68 @@
  ],
  "lastCompletedWeek": 16,
  "points": {
-  "Anthony": 24.0,
-  "Bill": 28.5,
-  "Brian": 28.0,
+  "Anthony": 25.0,
+  "Bill": 29.5,
+  "Brian": 30.0,
   "Harrison": 31.5,
-  "Jon": 33.5,
-  "Mark": 34.5,
-  "Patrick": 31.0,
-  "Zach": 19.0
+  "Jon": 34.5,
+  "Mark": 36.5,
+  "Patrick": 32.0,
+  "Zach": 20.0
  },
  "projection": {
-  "games": 42,
+  "games": 33,
   "owners": {
    "Anthony": {
     "p1": 0.0,
     "p2": 0.0,
     "p3": 0.0,
-    "proj": 27.4
+    "proj": 27.5
    },
    "Bill": {
     "p1": 0.0,
-    "p2": 0.1,
-    "p3": 6.4,
+    "p2": 0.0,
+    "p3": 6.5,
     "proj": 34.3
    },
    "Brian": {
     "p1": 0.0,
     "p2": 0.0,
-    "p3": 5.5,
-    "proj": 34.2
+    "p3": 5.8,
+    "proj": 34.4
    },
    "Harrison": {
-    "p1": 0.2,
-    "p2": 3.4,
-    "p3": 35.8,
-    "proj": 36.3
+    "p1": 0.0,
+    "p2": 1.2,
+    "p3": 30.1,
+    "proj": 35.8
    },
    "Jon": {
-    "p1": 44.8,
-    "p2": 50.7,
-    "p3": 3.9,
-    "proj": 40.2
+    "p1": 22.9,
+    "p2": 74.6,
+    "p3": 2.4,
+    "proj": 39.7
    },
    "Mark": {
-    "p1": 54.5,
-    "p2": 40.6,
-    "p3": 4.2,
-    "proj": 40.5
+    "p1": 77.0,
+    "p2": 22.4,
+    "p3": 0.5,
+    "proj": 41.0
    },
    "Patrick": {
-    "p1": 0.4,
-    "p2": 5.2,
-    "p3": 44.3,
-    "proj": 36.5
+    "p1": 0.1,
+    "p2": 1.7,
+    "p3": 54.7,
+    "proj": 36.4
    },
    "Zach": {
     "p1": 0.0,
     "p2": 0.0,
     "p3": 0.0,
-    "proj": 22.7
+    "proj": 22.8
    }
   },
-  "priced": 10,
+  "priced": 17,
   "sims": 40000
  },
  "refreshNote": "Scores and standings rebuild automatically every morning; storylines are written by hand",
@@ -1808,63 +1862,64 @@
   "beats": [
    {
     "owner": "Mark",
-    "tag": "Mark \u00b7 One clear",
-    "text": "San Francisco is 13-1 and can clinch the NFC's top seed on Sunday. Baltimore drew, Las Vegas lost, Chicago lost. Three of his four are now playing for nothing, and the lead is down to a single point."
+    "tag": "Mark \u00b7 3 for 4",
+    "text": "Baltimore by three over Cleveland, Las Vegas by six over Tennessee, and only San Francisco missed. He is 36.5 and has not had a bad week since October. Vegas now has him at 77 percent to win it."
    },
    {
     "owner": "Jon",
-    "tag": "Jon \u00b7 Still climbing",
-    "text": "Took 2.5 of 4 and gained a point even while losing the Monday night game. Buffalo is 12-2 and plays Denver on Christmas for the AFC's top seed. Two cracks at Mark this week \u2014 Tennessee at Las Vegas, then San Francisco at Kansas City."
+    "tag": "Jon \u00b7 2 for 4",
+    "text": "Kansas City 20, San Francisco 9 \u2014 a point taken straight off Mark. Then Tennessee lost at Las Vegas and gave it straight back. Even on the two meetings, down one on the week, two back with eight team-games left."
    },
    {
     "owner": "Patrick",
-    "tag": "Patrick \u00b7 Won't go away",
-    "text": "Thirty-one points and third, two and a half back. Carolina has clinched the NFC South and put 45 on Cincinnati; Detroit is 11-3 and level in the North. He has four live games and nothing banked."
+    "tag": "Patrick \u00b7 Monday night",
+    "text": "Indianapolis went down 41-23, Cleveland lost by three in Baltimore, Carolina won in Pittsburgh. The Giants at his Lions on Monday decides whether he still holds third on Tuesday morning."
    },
    {
     "owner": "Harrison",
-    "tag": "Harrison \u00b7 Running out of road",
-    "text": "New England's win over Kansas City was worth a point and the schedule is about to take one back: Washington at Minnesota is his own teams again, so he is capped at three from four. Four back with two weeks left."
+    "tag": "Harrison \u00b7 2 for 4",
+    "text": "Washington won at Minnesota, which was a point either way. Then New England lost 34-0 to the Jets, which was not in anybody's model. He is 31.5, half a point behind third."
    },
    {
     "owner": "Brian",
-    "tag": "Brian \u00b7 Four for four",
-    "text": "Jacksonville, Seattle, New Orleans and Atlanta all won \u2014 his first sweep of the season, and it moved him from eighth to sixth in an afternoon. Jacksonville has clinched the AFC South."
+    "tag": "Brian \u00b7 3 for 4",
+    "text": "New Orleans 41-16, Jacksonville won in Dallas, Seattle took Christmas night. Only Atlanta let him down. Best week in the league alongside Mark and he is up to 30."
    },
    {
     "owner": "Bill",
-    "tag": "Bill \u00b7 The quiet fifth",
-    "text": "Cincinnati is 9-5 and the Giants can clinch a playoff place on Monday night. Dallas and Tampa Bay are both eliminated, which is half his roster playing out the string. Still, 27.5 and holding."
+    "tag": "Bill \u00b7 2 for 3, one pending",
+    "text": "Cincinnati 41-23 at Indianapolis, Tampa 26-9 at Atlanta, Dallas lost at home to Jacksonville. The Giants play Monday. From 27.5 to 29.5 in three days and third place is two and a half away."
    },
    {
     "owner": "Anthony",
-    "tag": "Anthony \u00b7 Denver on Christmas",
-    "text": "The Broncos are 11-3, have won eighteen straight one-score games, and host Buffalo on Christmas Day with the conference's top seed on it. It is the biggest game anyone in this league owns. The other three are 4-10, 4-10 and 5-9."
+    "tag": "Anthony \u00b7 1 for 4",
+    "text": "The Jets shut out New England 34-0, which is the oddest result of the week and the only thing he banked. Philadelphia, Denver and Arizona all lost. He is 25 and out of it."
    },
    {
     "owner": "Zach",
-    "tag": "Zach \u00b7 The battle for first",
-    "text": "His Chargers play his Dolphins on Sunday, 2-12 against 1-13, for the first overall pick \u2014 a game he cannot lose and cannot win. A Miami defeat puts the Dolphins near 96% to hold the top selection. That is the headline act of his season."
+    "tag": "Zach \u00b7 1 for 4",
+    "text": "The one point came from the Chargers beating his own Dolphins 22-20, so he beat himself to get it. Twenty points on December 28."
    }
   ],
-  "lede": "New England beat Kansas City with eight seconds left and Jon stays a point behind. Mark and Jon draw each other twice again this week, including San Francisco at Kansas City.",
-  "note": "Week 15 final \u00b7 Christmas week ahead"
+  "fx": "snow",
+  "lede": "Mark went 3 for 4 and the lead is two with two weeks to play. Jon took one head-to-head at Arrowhead and handed the other straight back in Las Vegas ninety minutes earlier.",
+  "note": "Week 16 \u00b7 Giants at Detroit still to come"
  },
  "teams": {
   "ARI": {
-   "l": 10,
+   "l": 11,
    "t": 0,
    "w": 4
   },
   "ATL": {
-   "l": 10,
+   "l": 11,
    "t": 0,
    "w": 4
   },
   "BAL": {
    "l": 9,
    "t": 1,
-   "w": 4
+   "w": 5
   },
   "BUF": {
    "l": 2,
@@ -1874,7 +1929,7 @@
   "CAR": {
    "l": 6,
    "t": 0,
-   "w": 8
+   "w": 9
   },
   "CHI": {
    "l": 3,
@@ -1887,12 +1942,12 @@
    "w": 10
   },
   "CLE": {
-   "l": 6,
+   "l": 7,
    "t": 0,
    "w": 8
   },
   "DAL": {
-   "l": 9,
+   "l": 10,
    "t": 0,
    "w": 5
   },
@@ -1924,12 +1979,12 @@
   "JAX": {
    "l": 4,
    "t": 0,
-   "w": 10
+   "w": 11
   },
   "KC": {
    "l": 5,
    "t": 0,
-   "w": 9
+   "w": 10
   },
   "LA": {
    "l": 7,
@@ -1939,15 +1994,15 @@
   "LAC": {
    "l": 12,
    "t": 0,
-   "w": 2
+   "w": 3
   },
   "LV": {
    "l": 9,
    "t": 0,
-   "w": 5
+   "w": 6
   },
   "MIA": {
-   "l": 13,
+   "l": 14,
    "t": 0,
    "w": 1
   },
@@ -1957,14 +2012,14 @@
    "w": 10
   },
   "NE": {
-   "l": 6,
+   "l": 7,
    "t": 0,
    "w": 8
   },
   "NO": {
    "l": 10,
    "t": 0,
-   "w": 4
+   "w": 5
   },
   "NYG": {
    "l": 5,
@@ -1974,7 +2029,7 @@
   "NYJ": {
    "l": 9,
    "t": 0,
-   "w": 5
+   "w": 6
   },
   "PHI": {
    "l": 11,
@@ -1982,7 +2037,7 @@
    "w": 4
   },
   "PIT": {
-   "l": 5,
+   "l": 6,
    "t": 1,
    "w": 8
   },
@@ -1992,17 +2047,17 @@
    "w": 10
   },
   "SF": {
-   "l": 1,
+   "l": 2,
    "t": 0,
    "w": 13
   },
   "TB": {
    "l": 9,
    "t": 0,
-   "w": 5
+   "w": 6
   },
   "TEN": {
-   "l": 11,
+   "l": 12,
    "t": 0,
    "w": 3
   },
@@ -2012,7 +2067,7 @@
    "w": 7
   }
  },
- "updated": "2026-12-27T17:23:28Z",
+ "updated": "2026-12-28T11:26:40Z",
  "weekly": {
   "Anthony": [
    3.0,
@@ -2030,7 +2085,7 @@
    2.0,
    1.0,
    2.0,
-   0.0
+   1.0
   ],
   "Bill": [
    2.0,
@@ -2048,7 +2103,7 @@
    1.0,
    2.0,
    1.0,
-   1.0
+   2.0
   ],
   "Brian": [
    2.0,
@@ -2066,7 +2121,7 @@
    1.0,
    2.0,
    4.0,
-   1.0
+   3.0
   ],
   "Harrison": [
    1.0,
@@ -2102,7 +2157,7 @@
    3.0,
    1.0,
    2.5,
-   1.0
+   2.0
   ],
   "Mark": [
    4.0,
@@ -2120,7 +2175,7 @@
    2.0,
    2.0,
    1.5,
-   1.0
+   3.0
   ],
   "Patrick": [
    1.0,
@@ -2138,7 +2193,7 @@
    2.0,
    4.0,
    2.0,
-   0.0
+   1.0
   ],
   "Zach": [
    0.0,
@@ -2156,7 +2211,7 @@
    1.0,
    1.0,
    2.0,
-   0.0
+   1.0
   ]
  }
 }
@@ -2370,7 +2425,122 @@
     });
 
     if (S.fx === "fireworks") fireworks();
+    if (S.fx === "snow" || S.fx === "christmas") snow(S.fx === "christmas");
   })();
+
+  /* Snow. A fixed layer behind the whole page, not just the story section,
+     because this one is meant to read as weather rather than as a celebration.
+     Flakes wrap at the bottom, so it runs until the key comes out of
+     story.json. Skipped outright when the reader asks for less motion. */
+  function snow(xmas) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var banner = document.querySelector(".banner");
+    if (banner && xmas) banner.classList.add("holiday");
+
+    // Santa, drawn here rather than loaded: the page has to stay a single
+    // self-contained file, so every mark on it is a path.
+    if (xmas) {
+  var sl = document.createElement("div");
+      sl.id = "sleigh";
+      sl.setAttribute("aria-hidden", "true");
+      sl.innerHTML =
+        '<svg viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">' +
+        '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+        '<g transform="translate(4,0)">' +
+        '<path d="M60 30 l-4-9 M60 30 l5-8 M56 21 l-6-3 M56 21 l-1-6 M65 22 l6-3 M65 22 l1-6"/>' +
+        '<path d="M55 31 q7-4 13 0 l6 7 q1 4-3 5 l-9 1" fill="currentColor" stroke-width="2"/>' +
+        '<path d="M57 36 l-9 11" stroke-width="7"/>' +
+        '<ellipse cx="33" cy="52" rx="20" ry="10" fill="currentColor" stroke="none"/>' +
+        '<path d="M20 59 l-6 16 M27 60 l2 16 M42 60 l6 15 M48 58 l-1 17"/>' +
+        '<path d="M14 46 l-6-5"/></g>' +
+        '<g transform="translate(94,0)">' +
+        '<path d="M60 30 l-4-9 M60 30 l5-8 M56 21 l-6-3 M56 21 l-1-6 M65 22 l6-3 M65 22 l1-6"/>' +
+        '<path d="M55 31 q7-4 13 0 l6 7 q1 4-3 5 l-9 1" fill="currentColor" stroke-width="2"/>' +
+        '<path d="M57 36 l-9 11" stroke-width="7"/>' +
+        '<ellipse cx="33" cy="52" rx="20" ry="10" fill="currentColor" stroke="none"/>' +
+        '<path d="M20 59 l-6 16 M27 60 l2 16 M42 60 l6 15 M48 58 l-1 17"/>' +
+        '<path d="M14 46 l-6-5"/></g>' +
+        '<path d="M82 48 h16 M172 48 h22" stroke-width="2.4"/>' +
+        '<path d="M200 82 h74 M200 82 q-14 0 -12-12 2-10 14-6" stroke-width="3.5"/>' +
+        '<path d="M204 66 q-2 10 8 12 h50 q10-2 10-12 l-3-10 q-2-5-9-5 h-44 q-7 0-9 5z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<path d="M216 36 q10-8 20 0 l5 18 h-30z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<circle cx="226" cy="23" r="7.5" fill="currentColor" stroke="none"/>' +
+        '<path d="M219 26 q7 11 14 0 -2 9-7 9t-7-9z" fill="currentColor" stroke="none"/>' +
+        '<path d="M218 19 q6-11 17-6 l6 3 -7 8 q-8-7-16-5z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<circle cx="243" cy="15" r="4" fill="currentColor" stroke="none"/>' +
+        '<path d="M217 40 l-13-10" stroke-width="6"/>' +
+        '<path d="M204 30 l-10-6" stroke-width="2.4"/>' +
+        '</g></svg>';
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        sl.style.color = "rgba(220, 235, 245, 0.26)";
+      }
+      document.body.appendChild(sl);
+    }
+
+    var cv = document.createElement("canvas");
+    cv.id = "snowfx";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext && cv.getContext("2d");
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
+    function resize() {
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // The paper is pale, so white alone disappears in light mode; the flakes
+    // take a blue-grey there and go white on the dark ground.
+    function tint() {
+      var dark = window.matchMedia &&
+                 window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return dark ? "rgba(255,255,255,0.72)" : "rgba(122,154,186,0.55)";
+    }
+    var fill = tint();
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", function () { fill = tint(); });
+    }
+
+    var N = Math.round(Math.min(110, Math.max(45, W / 14))), flakes = [];
+    for (var i = 0; i < N; i++) {
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1 + Math.random() * 2.4,
+        vy: 14 + Math.random() * 34,          // px per second
+        drift: 10 + Math.random() * 26,
+        phase: Math.random() * Math.PI * 2,
+        rate: 0.4 + Math.random() * 0.9
+      });
+    }
+
+    var last = performance.now();
+    (function frame(now) {
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = fill;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.phase += f.rate * dt;
+        f.y += f.vy * dt;
+        f.x += Math.sin(f.phase) * f.drift * dt;
+        if (f.y - f.r > H) { f.y = -f.r; f.x = Math.random() * W; }
+        if (f.x < -10) f.x = W + 10;
+        else if (f.x > W + 10) f.x = -10;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  }
 
   /* Fireworks. Shells launch from the bottom of the story section, burst, and
      the sparks fall with a little drag. Runs for a fixed stretch and then stops
