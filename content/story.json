@@ -1,46 +1,47 @@
 {
- "note": "Week 15 final · Christmas week ahead",
- "lede": "New England beat Kansas City with eight seconds left and Jon stays a point behind. Mark and Jon draw each other twice again this week, including San Francisco at Kansas City.",
+ "note": "Week 16 · Giants at Detroit still to come",
+ "fx": "snow",
+ "lede": "Mark went 3 for 4 and the lead is two with two weeks to play. Jon took one head-to-head at Arrowhead and handed the other straight back in Las Vegas ninety minutes earlier.",
  "beats": [
   {
    "owner": "Mark",
-   "tag": "Mark · One clear",
-   "text": "San Francisco is 13-1 and can clinch the NFC's top seed on Sunday. Baltimore drew, Las Vegas lost, Chicago lost. Three of his four are now playing for nothing, and the lead is down to a single point."
+   "tag": "Mark · 3 for 4",
+   "text": "Baltimore by three over Cleveland, Las Vegas by six over Tennessee, and only San Francisco missed. He is 36.5 and has not had a bad week since October. Vegas now has him at 77 percent to win it."
   },
   {
    "owner": "Jon",
-   "tag": "Jon · Still climbing",
-   "text": "Took 2.5 of 4 and gained a point even while losing the Monday night game. Buffalo is 12-2 and plays Denver on Christmas for the AFC's top seed. Two cracks at Mark this week — Tennessee at Las Vegas, then San Francisco at Kansas City."
+   "tag": "Jon · 2 for 4",
+   "text": "Kansas City 20, San Francisco 9 — a point taken straight off Mark. Then Tennessee lost at Las Vegas and gave it straight back. Even on the two meetings, down one on the week, two back with eight team-games left."
   },
   {
    "owner": "Patrick",
-   "tag": "Patrick · Won't go away",
-   "text": "Thirty-one points and third, two and a half back. Carolina has clinched the NFC South and put 45 on Cincinnati; Detroit is 11-3 and level in the North. He has four live games and nothing banked."
+   "tag": "Patrick · Monday night",
+   "text": "Indianapolis went down 41-23, Cleveland lost by three in Baltimore, Carolina won in Pittsburgh. The Giants at his Lions on Monday decides whether he still holds third on Tuesday morning."
   },
   {
    "owner": "Harrison",
-   "tag": "Harrison · Running out of road",
-   "text": "New England's win over Kansas City was worth a point and the schedule is about to take one back: Washington at Minnesota is his own teams again, so he is capped at three from four. Four back with two weeks left."
+   "tag": "Harrison · 2 for 4",
+   "text": "Washington won at Minnesota, which was a point either way. Then New England lost 34-0 to the Jets, which was not in anybody's model. He is 31.5, half a point behind third."
   },
   {
    "owner": "Brian",
-   "tag": "Brian · Four for four",
-   "text": "Jacksonville, Seattle, New Orleans and Atlanta all won — his first sweep of the season, and it moved him from eighth to sixth in an afternoon. Jacksonville has clinched the AFC South."
+   "tag": "Brian · 3 for 4",
+   "text": "New Orleans 41-16, Jacksonville won in Dallas, Seattle took Christmas night. Only Atlanta let him down. Best week in the league alongside Mark and he is up to 30."
   },
   {
    "owner": "Bill",
-   "tag": "Bill · The quiet fifth",
-   "text": "Cincinnati is 9-5 and the Giants can clinch a playoff place on Monday night. Dallas and Tampa Bay are both eliminated, which is half his roster playing out the string. Still, 27.5 and holding."
+   "tag": "Bill · 2 for 3, one pending",
+   "text": "Cincinnati 41-23 at Indianapolis, Tampa 26-9 at Atlanta, Dallas lost at home to Jacksonville. The Giants play Monday. From 27.5 to 29.5 in three days and third place is two and a half away."
   },
   {
    "owner": "Anthony",
-   "tag": "Anthony · Denver on Christmas",
-   "text": "The Broncos are 11-3, have won eighteen straight one-score games, and host Buffalo on Christmas Day with the conference's top seed on it. It is the biggest game anyone in this league owns. The other three are 4-10, 4-10 and 5-9."
+   "tag": "Anthony · 1 for 4",
+   "text": "The Jets shut out New England 34-0, which is the oddest result of the week and the only thing he banked. Philadelphia, Denver and Arizona all lost. He is 25 and out of it."
   },
   {
    "owner": "Zach",
-   "tag": "Zach · The battle for first",
-   "text": "His Chargers play his Dolphins on Sunday, 2-12 against 1-13, for the first overall pick — a game he cannot lose and cannot win. A Miami defeat puts the Dolphins near 96% to hold the top selection. That is the headline act of his season."
+   "tag": "Zach · 1 for 4",
+   "text": "The one point came from the Chargers beating his own Dolphins 22-20, so he beat himself to get it. Twenty points on December 28."
   }
  ]
 }
