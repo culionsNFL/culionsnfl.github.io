@@ -72,10 +72,31 @@ def win_prob(row, r, lines):
     return 1.0 / (1.0 + 10 ** (-(rh - ra) / 400.0))
 
 
+def feed_lines(rows):
+    """Spreads carried in the nflverse feed itself (spread_line, positive =
+    home favoured) — the same convention content/lines.json uses. Saves
+    hand-entering a slate every week; lines.json still wins where it has an
+    entry, so a stale or corrected number can be overridden by hand."""
+    out = {}
+    for row in rows:
+        raw = str(row.get("spread_line", "")).strip()
+        if raw in ("", "nan", "None"):
+            continue
+        try:
+            out["%s:%s@%s" % (row["week"], row["away_team"], row["home_team"])] = float(raw)
+        except ValueError:
+            continue
+    return out
+
+
 def project(rows, payload, lines):
     todo = [x for x in rows if not _done(x)]
     if not todo:
         return None
+
+    merged = feed_lines(rows)
+    merged.update(lines or {})
+    lines = merged
 
     owner_of = {}
     for o, teams in payload["rosters"].items():
