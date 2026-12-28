@@ -99,7 +99,61 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; position: relative; z-index: 1; }
+
+  /* ---------- holiday dressing ----------
+     All of it hangs off story.json's "fx" key, so the season comes off the
+     page by deleting one line rather than by editing the template. */
+  #snowfx {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) { #snowfx { display: none; } }
+  /* The sleigh crosses once every three quarters of a minute and is parked
+     off the right edge the rest of the time, so it is an event rather than a
+     thing permanently flapping in the corner of the eye. */
+  #sleigh {
+    position: fixed;
+    top: 4vh;
+    left: 0;
+    width: 230px;
+    /* Over the page, not behind it: fixed at z-index 0 it spent the whole
+       crossing hidden under the masthead. Faint enough to pass across text
+       without getting in the way of reading it. */
+    z-index: 3;
+    pointer-events: none;
+    color: rgba(12, 35, 64, 0.20);
+    animation: sleighfly 46s linear infinite;
+  }
+  #sleigh svg { display: block; width: 100%; height: auto; }
+  @keyframes sleighfly {
+    0%   { transform: translate(-32vw, 26px) }
+    48%  { transform: translate(128vw, -14px) }
+    100% { transform: translate(128vw, -14px) }
+  }
+  @media (prefers-reduced-motion: reduce) { #sleigh { display: none; } }
+  @media (max-width: 620px) { #sleigh { width: 150px; } }
+  /* A candy stripe along the foot of the masthead. Thin enough to read as
+     trim rather than as decoration that has taken the page over. */
+  .banner.holiday::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+      115deg,
+      #C8102E 0 14px,
+      #F7FAFC 14px 28px,
+      #0B8A3E 28px 42px,
+      #F7FAFC 42px 56px);
+    opacity: .92;
+  }
+  .banner.holiday .eyebrow::after {
+    content: " · 🎄";
+    letter-spacing: 0;
+  }
 
   /* ---------- banner ---------- */
   .banner {
@@ -1137,7 +1191,122 @@
     });
 
     if (S.fx === "fireworks") fireworks();
+    if (S.fx === "snow" || S.fx === "christmas") snow(S.fx === "christmas");
   })();
+
+  /* Snow. A fixed layer behind the whole page, not just the story section,
+     because this one is meant to read as weather rather than as a celebration.
+     Flakes wrap at the bottom, so it runs until the key comes out of
+     story.json. Skipped outright when the reader asks for less motion. */
+  function snow(xmas) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var banner = document.querySelector(".banner");
+    if (banner && xmas) banner.classList.add("holiday");
+
+    // Santa, drawn here rather than loaded: the page has to stay a single
+    // self-contained file, so every mark on it is a path.
+    if (xmas) {
+  var sl = document.createElement("div");
+      sl.id = "sleigh";
+      sl.setAttribute("aria-hidden", "true");
+      sl.innerHTML =
+        '<svg viewBox="0 0 340 100" xmlns="http://www.w3.org/2000/svg">' +
+        '<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+        '<g transform="translate(4,0)">' +
+        '<path d="M60 30 l-4-9 M60 30 l5-8 M56 21 l-6-3 M56 21 l-1-6 M65 22 l6-3 M65 22 l1-6"/>' +
+        '<path d="M55 31 q7-4 13 0 l6 7 q1 4-3 5 l-9 1" fill="currentColor" stroke-width="2"/>' +
+        '<path d="M57 36 l-9 11" stroke-width="7"/>' +
+        '<ellipse cx="33" cy="52" rx="20" ry="10" fill="currentColor" stroke="none"/>' +
+        '<path d="M20 59 l-6 16 M27 60 l2 16 M42 60 l6 15 M48 58 l-1 17"/>' +
+        '<path d="M14 46 l-6-5"/></g>' +
+        '<g transform="translate(94,0)">' +
+        '<path d="M60 30 l-4-9 M60 30 l5-8 M56 21 l-6-3 M56 21 l-1-6 M65 22 l6-3 M65 22 l1-6"/>' +
+        '<path d="M55 31 q7-4 13 0 l6 7 q1 4-3 5 l-9 1" fill="currentColor" stroke-width="2"/>' +
+        '<path d="M57 36 l-9 11" stroke-width="7"/>' +
+        '<ellipse cx="33" cy="52" rx="20" ry="10" fill="currentColor" stroke="none"/>' +
+        '<path d="M20 59 l-6 16 M27 60 l2 16 M42 60 l6 15 M48 58 l-1 17"/>' +
+        '<path d="M14 46 l-6-5"/></g>' +
+        '<path d="M82 48 h16 M172 48 h22" stroke-width="2.4"/>' +
+        '<path d="M200 82 h74 M200 82 q-14 0 -12-12 2-10 14-6" stroke-width="3.5"/>' +
+        '<path d="M204 66 q-2 10 8 12 h50 q10-2 10-12 l-3-10 q-2-5-9-5 h-44 q-7 0-9 5z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<path d="M216 36 q10-8 20 0 l5 18 h-30z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<circle cx="226" cy="23" r="7.5" fill="currentColor" stroke="none"/>' +
+        '<path d="M219 26 q7 11 14 0 -2 9-7 9t-7-9z" fill="currentColor" stroke="none"/>' +
+        '<path d="M218 19 q6-11 17-6 l6 3 -7 8 q-8-7-16-5z" fill="currentColor" stroke="currentColor" stroke-width="2"/>' +
+        '<circle cx="243" cy="15" r="4" fill="currentColor" stroke="none"/>' +
+        '<path d="M217 40 l-13-10" stroke-width="6"/>' +
+        '<path d="M204 30 l-10-6" stroke-width="2.4"/>' +
+        '</g></svg>';
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        sl.style.color = "rgba(220, 235, 245, 0.26)";
+      }
+      document.body.appendChild(sl);
+    }
+
+    var cv = document.createElement("canvas");
+    cv.id = "snowfx";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext && cv.getContext("2d");
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
+    function resize() {
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    // The paper is pale, so white alone disappears in light mode; the flakes
+    // take a blue-grey there and go white on the dark ground.
+    function tint() {
+      var dark = window.matchMedia &&
+                 window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return dark ? "rgba(255,255,255,0.72)" : "rgba(122,154,186,0.55)";
+    }
+    var fill = tint();
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", function () { fill = tint(); });
+    }
+
+    var N = Math.round(Math.min(110, Math.max(45, W / 14))), flakes = [];
+    for (var i = 0; i < N; i++) {
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1 + Math.random() * 2.4,
+        vy: 14 + Math.random() * 34,          // px per second
+        drift: 10 + Math.random() * 26,
+        phase: Math.random() * Math.PI * 2,
+        rate: 0.4 + Math.random() * 0.9
+      });
+    }
+
+    var last = performance.now();
+    (function frame(now) {
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = fill;
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.phase += f.rate * dt;
+        f.y += f.vy * dt;
+        f.x += Math.sin(f.phase) * f.drift * dt;
+        if (f.y - f.r > H) { f.y = -f.r; f.x = Math.random() * W; }
+        if (f.x < -10) f.x = W + 10;
+        else if (f.x > W + 10) f.x = -10;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    })(last);
+  }
 
   /* Fireworks. Shells launch from the bottom of the story section, burst, and
      the sparks fall with a little drag. Runs for a fixed stretch and then stops
