@@ -11,6 +11,7 @@ compute.compute() raises SystemExit on any arithmetic inconsistency, so a bad
 data feed fails the build instead of publishing wrong numbers.
 """
 import argparse, csv, datetime, io, json, os, re, sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -84,7 +85,41 @@ def share_tags(payload):
     ])
 
 
-def read_json(path, default):
+def read_json(path, default, url=None):
+    """The file in the repo, or — when content/sources.json names a URL for it
+    — the hosted copy instead.
+
+    The storylines are written by hand and change several times a week, while
+    everything else on the page is derived from the feed. Fetching them from a
+    hosted copy means a new story goes live on the next scheduled rebuild with
+    no commit, so the only thing that has to be uploaded here is code.
+
+    The repo copy is always the fallback: a hosted file that is unreachable,
+    unshared, or serving something that is not JSON must never be able to blank
+    the page. A fetched copy is written back to the repo path when it differs,
+    so the fallback stays current and the last good content is in version
+    control rather than only in somebody's Drive.
+    """
+    if url:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "culions-build"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read().decode("utf-8")
+            data = json.loads(raw)          # not JSON -> straight to the fallback
+            if not data:
+                raise ValueError("empty")
+            try:
+                current = io.open(path, encoding="utf-8").read()
+            except Exception:
+                current = None
+            if current != raw:
+                with io.open(path, "w", encoding="utf-8") as fh:
+                    fh.write(raw)
+                print("%s: refreshed from %s" % (os.path.basename(path), url))
+            return data
+        except Exception as exc:                                  # noqa: BLE001
+            print("%s: remote fetch failed (%s) - using the copy in the repo"
+                  % (os.path.basename(path), exc))
     try:
         with io.open(path, encoding="utf-8") as fh:
             return json.load(fh)
@@ -104,8 +139,13 @@ def main():
         rows = compute.fetch()
 
     payload = compute.compute(rows, SEASON)
-    payload["blurbs"] = read_json(os.path.join(ROOT, "content", "blurbs.json"), {})
-    story = read_json(os.path.join(ROOT, "content", "story.json"), None)
+    # Optional: {"blurbs": "<url>", "story": "<url>"}. Absent or empty and the
+    # build reads the repo copies exactly as it always has.
+    src = read_json(os.path.join(ROOT, "content", "sources.json"), {})
+    payload["blurbs"] = read_json(os.path.join(ROOT, "content", "blurbs.json"), {},
+                                  src.get("blurbs"))
+    story = read_json(os.path.join(ROOT, "content", "story.json"), None,
+                      src.get("story"))
     if story:
         payload["story"] = story
     payload["refreshNote"] = ("Scores and standings rebuild automatically every morning; "
