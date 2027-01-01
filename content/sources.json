@@ -1,0 +1,5 @@
+{
+ "_comment": "Hosted copies of the two hand-written files. build.py fetches these and falls back to the copy in this repo if the fetch fails or returns anything that is not JSON, so an unreachable link can never blank the page. A fetched copy is written back into content/ so the fallback stays current. Delete a key to go back to repo-only for that file.",
+ "story": "https://drive.usercontent.google.com/download?id=1p3nEePsVVkr2IOY0ey1tCnup-NbNXKdN&export=download",
+ "blurbs": "https://drive.usercontent.google.com/download?id=1v3-UOhNOOeyrksfWHffNFhDxeWC--FEe&export=download"
+}
